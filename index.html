@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fashion AI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <div class="brand">fashion AI</div>
+      <div class="nav-links">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#designer">Designer</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#drafts">Drafts</a>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div>
+        <p class="eyebrow">Fashion designer</p>
+        <h1>Design outfits with AI for girls and boys</h1>
+        <p class="hero-copy">
+          Choose shirts, pants, skirts, frocks, dresses, colors, materials, and backgrounds. Upload your own design or draw it directly on the canvas.
+        </p>
+      </div>
+      <div class="hero-card">
+        <strong>Features</strong>
+        <ul>
+          <li>Home, projects, and drafts sections</li>
+          <li>Auto-save drafts while you design</li>
+          <li>Live preview with photo background</li>
+          <li>Material list and step-by-step guide</li>
+        </ul>
+      </div>
+    </section>
+
+    <main id="designer" class="designer-grid">
+      <section class="panel form-panel">
+        <h2>Design your outfit</h2>
+        <div class="form-row">
+          <label for="gender">Gender</label>
+          <select id="gender">
+            <option value="girl">Girl</option>
+            <option value="boy">Boy</option>
+            <option value="unisex">Unisex</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="outfitType">Outfit type</label>
+          <select id="outfitType">
+            <option value="shirt">Shirt</option>
+            <option value="pant">Pant</option>
+            <option value="skirt">Skirt</option>
+            <option value="frock">Frock</option>
+            <option value="dress">Dress</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="color">Color</label>
+          <input id="color" type="color" value="#d65176" />
+        </div>
+        <div class="form-row">
+          <label for="material">Material</label>
+          <select id="material">
+            <option value="silk">Silk</option>
+            <option value="cotton">Cotton</option>
+            <option value="denim">Denim</option>
+            <option value="leather">Leather</option>
+            <option value="chiffon">Chiffon</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="pattern">Pattern / Details</label>
+          <input id="pattern" type="text" placeholder="Add stripes, print, lace, embroidery..." />
+        </div>
+        <div class="form-row">
+          <label for="background">Background</label>
+          <select id="background">
+            <option value="studio">Studio</option>
+            <option value="garden">Garden</option>
+            <option value="city">City</option>
+            <option value="beach">Beach</option>
+            <option value="custom">Custom photo</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="modelPhoto">Model photo</label>
+          <input id="modelPhoto" type="file" accept="image/*" />
+        </div>
+        <div class="form-row">
+          <label for="designPhoto">Upload design art</label>
+          <input id="designPhoto" type="file" accept="image/*" />
+        </div>
+        <div class="form-row canvas-section">
+          <label>Draw your own design</label>
+          <canvas id="designCanvas" width="320" height="180"></canvas>
+          <div class="canvas-buttons">
+            <button id="clearCanvas" type="button">Clear</button>
+            <button id="saveCanvas" type="button">Use Drawing</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <button id="saveProject" class="primary-btn">Save to Projects</button>
+          <button id="newDraft" class="secondary-btn">Save Draft</button>
+        </div>
+      </section>
+
+      <aside class="panel preview-panel">
+        <h2>Preview</h2>
+        <div class="preview-frame">
+          <div class="preview-background" id="previewBackground"></div>
+          <img id="modelPreview" class="preview-model" alt="Model preview" />
+          <div class="preview-outfit" id="previewOutfit"></div>
+          <img id="designPreview" class="preview-design" alt="Design detail" />
+        </div>
+        <div class="preview-summary">
+          <h3>Design summary</h3>
+          <p id="summaryText">Select your outfit, material, and background to see the AI preview.</p>
+        </div>
+      </aside>
+    </main>
+
+    <section id="projects" class="panel saved-panel">
+      <h2>Projects</h2>
+      <p>Saved projects are automatically saved here when you click Save to Projects.</p>
+      <div id="projectsList" class="saved-list"></div>
+    </section>
+
+    <section id="drafts" class="panel saved-panel">
+      <h2>Drafts</h2>
+      <p>Drafts are saved automatically while you design. Load a draft to continue anytime.</p>
+      <div id="draftsList" class="saved-list"></div>
+    </section>
+
+    <section class="panel guide-panel">
+      <h2>Materials & Steps</h2>
+      <div class="materials-block">
+        <h3>Materials</h3>
+        <ul id="materialsList"></ul>
+      </div>
+      <div class="steps-block">
+        <h3>Step-by-step guide</h3>
+        <ol id="stepsList"></ol>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
